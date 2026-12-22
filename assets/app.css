@@ -286,6 +286,8 @@ body.lang3 .gw .zc{display:none}
 .btn.ws-primary:hover{filter:brightness(.94);color:#fff}
 .btn.ws-btn{background:var(--teal-soft);border-color:#bfe6e1;color:#0f766e;font-weight:600}
 .btn.ws-btn:hover{border-color:var(--teal);color:#0f766e;filter:brightness(.97)}
+.btn.rep-btn{background:var(--amber-soft);border-color:#f3d79b;color:#b45309;font-weight:600}
+.btn.rep-btn:hover{border-color:#d97706;color:#92400e;filter:brightness(.98)}
 .chip.ws-chip{background:var(--teal-soft);border-color:#bfe6e1;color:#0f766e;font-weight:600}
 .chip.ws-chip:hover{border-color:var(--teal)}
 .ch-drawer{display:none;border-top:1px solid var(--line2);background:#fbfcfd;padding:10px 14px 14px;flex-direction:column;gap:6px}

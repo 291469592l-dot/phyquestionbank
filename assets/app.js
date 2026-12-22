@@ -17,7 +17,7 @@
   }
   MB.onWord = function(w){
     if (MB.store.wb[w]){ delete MB.store.wb[w]; toast('已移出生词本：' + w); }
-    else { MB.store.wb[w] = 1; toast('已加入生词本：' + w); }
+    else { MB.store.wb[w] = 1; toast('已加入生词本：' + w); if (MB.studyEmit) MB.studyEmit('recordWord', w); }
     MB.save();
   };
 
@@ -434,12 +434,13 @@
       var rec = MB.getQ(q.code);
       rec.star = !rec.star;
       MB.save();
+      if (rec.star && MB.studyEmit) MB.studyEmit('recordQB', 'star', q.code);
       this.textContent = rec.star ? '★ 已收藏' : '☆ 收藏';
       buildSidebar();
     });
     var bok = document.getElementById('btnok'), bno = document.getElementById('btnno');
-    if (bok) bok.addEventListener('click', function(){ MB.setQ(q.code, 's', 1); render(); });
-    if (bno) bno.addEventListener('click', function(){ MB.setQ(q.code, 's', 2); render(); });
+    if (bok) bok.addEventListener('click', function(){ MB.setQ(q.code, 's', 1); if (MB.studyEmit) MB.studyEmit('recordQB', 'ok', q.code); render(); });
+    if (bno) bno.addEventListener('click', function(){ MB.setQ(q.code, 's', 2); if (MB.studyEmit) MB.studyEmit('recordQB', 'fail', q.code); render(); });
 
     var opts = document.querySelectorAll('.opt');
     opts.forEach(function(el){
@@ -467,7 +468,7 @@
       el.addEventListener('click', function(){
         var w = el.getAttribute('data-w');
         if (MB.store.wb[w]){ delete MB.store.wb[w]; el.innerHTML = el.innerHTML.replace('✔','＋'); }
-        else { MB.store.wb[w] = 1; el.innerHTML = el.innerHTML.replace('＋','✔'); }
+        else { MB.store.wb[w] = 1; el.innerHTML = el.innerHTML.replace('＋','✔'); if (MB.studyEmit) MB.studyEmit('recordWord', w); }
         MB.save();
       });
     });

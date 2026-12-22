@@ -385,7 +385,16 @@
     };
     fields.forEach(f => { data[f.dataset.id] = f.value; });
     try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (_) {}
-    updateSummary(countFilled(), scoreVal, checkedVal);
+    const filledNow = countFilled();
+    updateSummary(filledNow, scoreVal, checkedVal);
+    if (filledNow > 0 || (checkedVal && checkedVal > 0)) {
+      if (window.STUDY && window.STUDY.recordWS) {
+        window.STUDY.recordWS(filledNow, fields.length, scoreVal, checkedVal);
+      } else {
+        window.__STUDY_Q__ = window.__STUDY_Q__ || [];
+        window.__STUDY_Q__.push(['recordWS', filledNow, fields.length, scoreVal, checkedVal]);
+      }
+    }
   }
 
   loadSaved();
@@ -682,6 +691,11 @@
   // 3. On worksheets/index.html (Worksheet Hub) -> add quick "刷本章题" badge on each chapter card + top link to Question Bank
   if (!chKey) {
     if (actions && !actions.querySelector('.qb-jump-btn')) {
+      var repTop = document.createElement('a');
+      repTop.className = 'btn';
+      repTop.href = '../report.html';
+      repTop.textContent = '📊 学习日报 / 周报';
+      actions.appendChild(repTop);
       var qbTop = document.createElement('a');
       qbTop.className = 'btn qb-jump-btn';
       qbTop.href = '../index.html';
@@ -709,5 +723,12 @@
       foot.appendChild(link);
       card.appendChild(foot);
     });
+  }
+
+  // 4. Load unified Study Tracker on all worksheet pages
+  if (!window.STUDY) {
+    var ts = document.createElement('script');
+    ts.src = '../assets/tracker.js';
+    document.head.appendChild(ts);
   }
 })();

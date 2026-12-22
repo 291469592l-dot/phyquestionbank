@@ -70,7 +70,7 @@
       btn.addEventListener('click', function(){
         var w = btn.getAttribute('data-w');
         if (MB.store.wb[w]){ delete MB.store.wb[w]; }
-        else { MB.store.wb[w] = 1; }
+        else { MB.store.wb[w] = 1; if (MB.studyEmit) MB.studyEmit('recordWord', w); }
         MB.save();
         render();
       });

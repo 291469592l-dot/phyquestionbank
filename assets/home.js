@@ -96,6 +96,15 @@
     document.getElementById('kpi-ok').textContent = allOk;
     var wsEl = document.getElementById('kpi-ws');
     if (wsEl) wsEl.textContent = allWsStarted + ' / ' + allWsCh;
+    if (window.STUDY) {
+      var stLog = window.STUDY.loadLog();
+      var todaySec = window.STUDY.dayTotalSec(stLog.days[window.STUDY.dateKey(new Date())]);
+      var streak = window.STUDY.getStreak(stLog);
+      var stEl = document.getElementById('kpi-study');
+      var skEl = document.getElementById('kpi-streak');
+      if (stEl) stEl.textContent = window.STUDY.formatMin(todaySec);
+      if (skEl) skEl.textContent = (streak > 0 ? ('连续打卡 ' + streak + ' 天 · 日报 →') : '今日学习 · 查看日报 →');
+    }
     document.getElementById('kpi-wb').textContent = Object.keys(MB.store.wb || {}).length;
 
     document.querySelectorAll('.toggle-chs').forEach(function(btn){

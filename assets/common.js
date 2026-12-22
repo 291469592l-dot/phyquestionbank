@@ -170,4 +170,22 @@
     var t = e.target.closest ? e.target.closest('.gw') : null;
     if (t) MB.untip();
   });
+
+  // 自动加载全站学习时长与内容记录器
+  MB.studyEmit = function(){
+    var args = Array.prototype.slice.call(arguments);
+    if (window.STUDY && window.STUDY[args[0]]) {
+      window.STUDY[args[0]].apply(window.STUDY, args.slice(1));
+    } else {
+      window.__STUDY_Q__ = window.__STUDY_Q__ || [];
+      window.__STUDY_Q__.push(args);
+    }
+  };
+  if (!window.STUDY) {
+    var pth = (location.pathname || '').replace(/\\/g, '/');
+    var pref = pth.indexOf('/books/') >= 0 ? '../../' : '';
+    var sc = document.createElement('script');
+    sc.src = pref + 'assets/tracker.js';
+    document.head.appendChild(sc);
+  }
 })();
