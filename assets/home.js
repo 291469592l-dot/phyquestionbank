@@ -142,7 +142,7 @@
 
     var rs = document.getElementById('reset');
     if (rs) rs.addEventListener('click', function(){
-      if (!confirm('清空全部 7 册的练习记录？（收藏和生词本也会清空）')) return;
+      if (!confirm('清空全部 ' + BOOKS.length + ' 册的练习记录？（收藏和生词本也会清空）')) return;
       localStorage.removeItem(MB.KEY || 'mechbank.v2');
       location.reload();
     });
