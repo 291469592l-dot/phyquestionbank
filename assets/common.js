@@ -32,6 +32,19 @@
     return {total: total, done: done, ok: ok, fail: fail, star: star};
   };
 
+  MB.wsSummary = function(){
+    try { return JSON.parse(localStorage.getItem('hkdse_b4_ws_summary_v1') || '{}') || {}; }
+    catch(e){ return {}; }
+  };
+  MB.wsStats = function(wsKey){
+    if (!wsKey) return null;
+    var s = MB.wsSummary()[wsKey];
+    if (!s || !s.total) return {started: false, filled: 0, total: 0, pct: 0, checked: 0, score: 0};
+    var filled = s.filled || 0;
+    var pct = s.total ? Math.round(filled / s.total * 100) : 0;
+    return {started: filled > 0 || (s.checked || 0) > 0, filled: filled, total: s.total, pct: pct, checked: s.checked || 0, score: s.score || 0};
+  };
+
   MB.esc = function(s){
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');

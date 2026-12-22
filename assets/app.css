@@ -278,9 +278,31 @@ body.lang3 .gw .zc{display:none}
 .book-main .meter{height:6px;border-radius:99px;background:#eef1f5;overflow:hidden;margin-top:2px}
 .book-main .meter i{display:block;height:100%;border-radius:99px}
 .book-main .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:2px}
-.book-actions{display:flex;gap:8px;padding:0 18px 14px;align-items:center}
+.book-actions{display:flex;gap:7px;padding:0 18px 14px;align-items:center;flex-wrap:wrap}
+.dual-meters{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.dm-row{display:flex;flex-direction:column;gap:4px}
+.dm-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);gap:8px}
+.btn.ws-primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.btn.ws-primary:hover{filter:brightness(.94);color:#fff}
+.btn.ws-btn{background:var(--teal-soft);border-color:#bfe6e1;color:#0f766e;font-weight:600}
+.btn.ws-btn:hover{border-color:var(--teal);color:#0f766e;filter:brightness(.97)}
+.chip.ws-chip{background:var(--teal-soft);border-color:#bfe6e1;color:#0f766e;font-weight:600}
+.chip.ws-chip:hover{border-color:var(--teal)}
 .ch-drawer{display:none;border-top:1px solid var(--line2);background:#fbfcfd;padding:10px 14px 14px;flex-direction:column;gap:6px}
 .book-card.open .ch-drawer{display:flex}
+.ch-row{display:flex;align-items:center;gap:6px}
+.ch-row .ch-pill{flex:1;min-width:0}
+.ch-ws-pill{
+  flex:0 0 auto;padding:5px 8px;border-radius:8px;border:1px solid #bfe6e1;
+  background:var(--teal-soft);color:#0f766e;font-size:12px;font-weight:600;white-space:nowrap;transition:.13s
+}
+.ch-ws-pill:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.ch-ws-pill.active{background:#0f766e;border-color:#0f766e;color:#fff}
+.sr-row{display:flex;align-items:center;gap:8px}
+.sr-row .sr-item{flex:1;min-width:0}
+.ch-dual-card{padding:0;gap:0;overflow:hidden}
+.ch-card-main{padding:18px 18px 12px;color:inherit;display:flex;flex-direction:column;gap:8px;flex:1}
+.ch-card-actions{display:flex;gap:8px;padding:10px 18px 14px;border-top:1px solid var(--line2);background:#fbfcfd}
 .ch-pill{
   display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:#fff;
   border:1px solid var(--line2);color:var(--ink);font-size:13px;transition:.13s

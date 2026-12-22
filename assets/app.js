@@ -270,6 +270,30 @@
         location.href = this.value + '.html';
       });
     }
+
+    // Inject matching Lesson Worksheet button into sidebar & topbar
+    var curMeta = chs.find(function(c){ return c.ch === CH.meta.ch; });
+    if (curMeta && curMeta.ws){
+      var wsUrl = '../../worksheets/' + curMeta.ws;
+      var firstFilters = document.querySelector('.sidebar .filters');
+      if (firstFilters && !firstFilters.querySelector('.ws-chip')){
+        var chip = document.createElement('a');
+        chip.className = 'chip ws-chip';
+        chip.href = wsUrl;
+        chip.textContent = '📝 工作纸';
+        chip.title = '打开本章《' + curMeta.cn + '》互动课堂工作纸';
+        firstFilters.appendChild(chip);
+      }
+      var navbtns = document.querySelector('.topbar .navbtns');
+      if (navbtns && !navbtns.querySelector('.ws-top-btn')){
+        var tb = document.createElement('a');
+        tb.className = 'btn sm ws-btn ws-top-btn';
+        tb.href = wsUrl;
+        tb.textContent = '📝 本章工作纸';
+        tb.title = '忘公式/概念？点此回到本章互动课堂工作纸';
+        navbtns.insertBefore(tb, navbtns.firstChild);
+      }
+    }
   }
 
   function buildSidebar(){
