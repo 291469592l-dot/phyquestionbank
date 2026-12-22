@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HKDSE 牛津物理题库 · 全 7 册中英对照练习</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="lang1">
+<div class="home">
+  <div class="hero">
+    <div class="book-kicker" style="--bk:#2563eb;--bk-soft:#eaf1ff">HKDSE Physics · 牛津全册题库一站式整合</div>
+    <h1>HKDSE 牛津物理题库 · 中英对照练习</h1>
+    <p>整合香港 DSE 物理必修第 1–5 册及选修 E2–E3，共 41 章、3,516 题：选择题、短答题、长答题与阅读题全收录，含参考答案与评分要点。
+       所有书册共用同一套进度记录与合并词库，支持「中文优先 → 中英对照 → 关键词 → 全英文」四级阅读难度平滑过渡。</p>
+    <div class="kpis">
+      <div class="kpi"><b id="kpi-total">3516</b><span>全库题目总数</span></div>
+      <div class="kpi"><b id="kpi-done">0</b><span>累计已练习</span></div>
+      <div class="kpi"><b id="kpi-ok">0</b><span>标记会做</span></div>
+      <a class="kpi kpi-link" href="vocab.html?tab=wb"><b id="kpi-wb">0</b><span>我的生词本 →</span></a>
+    </div>
+    <div class="toolrow">
+      <button class="btn primary" id="random">全库随机抽一道题</button>
+      <a class="btn" href="vocab.html">全册词汇表 / 生词本</a>
+      <div class="seg" aria-label="默认阅读难度">
+        <button data-lang="0">中文优先</button>
+        <button data-lang="1">中英对照</button>
+        <button data-lang="2">关键词</button>
+        <button data-lang="3">全英文</button>
+      </div>
+      <button class="btn" id="reset">清空练习记录</button>
+    </div>
+  </div>
+
+  <div class="home-search-bar">
+    <input id="homesearch" type="search" placeholder="快速搜索全 7 册任意章节，例如：潜热 / 动量 / 透镜 / 电磁感应 / 半衰期 / 光电效应…">
+    <button class="btn" id="toggle-all-chs" type="button">展开全部章节</button>
+  </div>
+  <div class="search-results hidden" id="search-results"></div>
+
+  <div class="section-head">
+    <h2>必修部分 · Compulsory Part</h2>
+    <span>第 1–5 册（34 章 · 3,060 题）</span>
+  </div>
+  <div class="book-grid" id="grid-compulsory"></div>
+
+  <div class="section-head">
+    <h2>选修部分 · Elective Part</h2>
+    <span>选修 E2 &amp; E3（7 章 · 456 题）</span>
+  </div>
+  <div class="book-grid" id="grid-elective"></div>
+
+  <div class="panel">
+    <h2>阅读难度：四级过渡</h2>
+    <p>同一道题，四种看法。建议从「中文优先」或「中英对照」起步，熟悉英文物理表达后逐步切到「关键词」和「全英文」自测。</p>
+    <div class="lvdesc">
+      <div class="lvrow"><b>中文优先</b><span>中文译文用大字显示，英文变灰色小字——先弄懂题意，再看英文怎么表达。</span></div>
+      <div class="lvrow"><b>中英对照</b><span>英文正常大小，下方给出逐句中文——最适合积累物理词汇。</span></div>
+      <div class="lvrow"><b>关键词</b><span>只保留英文，但生词后面自动跟一个中文小标签，读不下去就瞄一眼。</span></div>
+      <div class="lvrow"><b>全英文</b><span>纯英文阅读。生词鼠标悬停或点击可查中文，练的是真实考试状态。</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>怎么用</h2>
+    <div class="howto">
+      <div><b>① 一站刷完 7 本书</b><span>点任意书册进入章节目录，或直接点「直达章节」跳转；做题页左侧也支持随时跨书、跨章切换。</span></div>
+      <div><b>② 点词查中文</b><span>正文里带虚线下划线的都是生词，鼠标悬停看释义，点击即可收进全站通用的生词本。</span></div>
+      <div><b>③ 记一笔进度</b><span>做完一道题点「我会做 / 还不会」，左侧题目列表会变绿或变红，进度自动保存在本机。</span></div>
+      <div><b>④ 键盘更快</b><span>按 ← → 切换上一题、下一题，按 A 显示或收起答案。</span></div>
+    </div>
+  </div>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/books.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
